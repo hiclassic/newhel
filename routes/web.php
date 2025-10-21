@@ -1,0 +1,25 @@
+<?php
+
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\AdminController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', [UserController::class, 'Index'])->name('index');
+
+Route::get('/dashboard',[UserController::class, 'Dashboard'] )->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth', 'admin')->group(function () {
+    Route::get('/add_doctors',[AdminController::class, 'addDoctors'] )->middleware(['auth', 'verified'])->name('add_doctors');
+    Route::post('/add_doctors',[AdminController::class, 'postAddDoctors'] )->middleware(['auth', 'verified'])->name('post_add_doctor');
+   
+});
+
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';

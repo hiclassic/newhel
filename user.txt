@@ -1,0 +1,35 @@
+Admin login:
+
+Email: admin@example.com
+
+Password: StrongAdm!n2025
+
+User login:
+
+Email: user@example.com
+
+Password: User@2025pwd
+
+INSERT INTO users (name, user_type, email, usertype, email_verified_at, password, remember_token, created_at, updated_at)
+VALUES
+('Admin', 'admin', 'admin@example.com', 'admin', NOW(), '$2y$12$nWOM7yXbIsbmkEF0Er2yye81Xfj7Qr/7N5qMR7N4xmW3BryCvKnOG', NULL, NOW(), NOW())
+ON DUPLICATE KEY UPDATE
+  name = VALUES(name),
+  user_type = VALUES(user_type),
+  usertype = VALUES(usertype),
+  email_verified_at = VALUES(email_verified_at),
+  password = VALUES(password),
+  remember_token = VALUES(remember_token),
+  updated_at = NOW();
+
+INSERT INTO users (name, user_type, email, usertype, email_verified_at, password, remember_token, created_at, updated_at)
+VALUES
+('User',  'user',  'user@example.com',  'user',  NOW(), '$2y$12$01/vLohqwXABKv8/ABPK9.t3W2ngaQ4h8YRrz4LNDTTl945YOhXw.', NULL, NOW(), NOW())
+ON DUPLICATE KEY UPDATE
+  name = VALUES(name),
+  user_type = VALUES(user_type),
+  usertype = VALUES(usertype),
+  email_verified_at = VALUES(email_verified_at),
+  password = VALUES(password),
+  remember_token = VALUES(remember_token),
+  updated_at = NOW();
